@@ -1,0 +1,8 @@
+[{
+      "relation": ["delegate_permission/common.handle_all_urls"],
+      "target": {
+        "namespace": "android_app",
+        "package_name": "io.github.nativemind11.twa",
+        "sha256_cert_fingerprints": ["7B:92:08:B9:CD:BD:74:AB:0F:77:7E:52:19:E3:0B:88:81:36:69:DE:A9:5E:76:A2:E5:44:A4:9A:93:C7:4A:22"]
+      }
+    }]
