@@ -1,9 +1,10 @@
+if('serviceWorker' in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('service-worker.js').catch(()=>{}));
 (async()=>{
 const E=new TextEncoder(),ub=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0)),P=document.getElementById('p'),salt=ub(P.dataset.s),it=+P.dataset.i,blob=ub(P.textContent.trim());
 const b64=b=>{let s='';for(const x of new Uint8Array(b))s+=String.fromCharCode(x);return btoa(s)};
 const open=async k=>{try{return new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:blob.slice(0,12)},k,blob.slice(12)))}catch(e){return null}};
 const derive=async(em,pw)=>{const m=await crypto.subtle.importKey('raw',E.encode(pw),'PBKDF2',false,['deriveKey']),e=E.encode(em.trim().toLowerCase()),s=new Uint8Array(salt.length+e.length);s.set(salt);s.set(e,salt.length);return crypto.subtle.deriveKey({name:'PBKDF2',salt:s,iterations:it,hash:'SHA-256'},m,{name:'AES-GCM',length:256},true,['encrypt','decrypt'])};
-const show=h=>{document.open();document.write(h);document.close()};
+const show=h=>{document.open();document.write(h);document.close();if(!document.querySelector('link[rel=manifest]')){const l=document.createElement('link');l.rel='manifest';l.href='manifest.json';document.head.append(l)}};
 const ld=u=>new Promise((r,j)=>{const e=document.createElement('script');e.src=u;e.onload=r;e.onerror=j;document.head.append(e)});
 const fbIn=async(em,pw)=>{try{await ld('firebase-config.js');const c=window.FIREBASE_CONFIG;if(!c||!c.apiKey)return;const B='https://www.gstatic.com/firebasejs/10.14.1/';await ld(B+'firebase-app-compat.js');await ld(B+'firebase-auth-compat.js');firebase.initializeApp(c);await Promise.race([firebase.auth().signInWithEmailAndPassword(em.trim(),pw),new Promise((_,j)=>setTimeout(j,10000))])}catch(e){}};
 if(sessionStorage.lp_k){try{const h=await open(await crypto.subtle.importKey('raw',ub(sessionStorage.lp_k),'AES-GCM',true,['decrypt']));if(h)return show(h)}catch(e){}sessionStorage.removeItem('lp_k')}
